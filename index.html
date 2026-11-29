@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b27">
+  <title>Japan & Korea · Family Trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">旅</span><span>THE FAMILY TRIP<small>JAPAN · SOUTH KOREA · 2026—27</small></span></a>
+    <div class="top-actions">
+      <button class="ghost-btn" id="exportBtn" title="Download a backup">Export</button>
+      <label class="ghost-btn import-label">Import<input type="file" id="importInput" accept="application/json"></label>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">DECEMBER 20, 2026 — JANUARY 3, 2027</p>
+        <h1>Three cities.<br><em>One unforgettable trip.</em></h1>
+        <p class="hero-sub">Tokyo → Kyoto → Seoul</p>
+        <div class="hero-meta"><span>15 days</span><i></i><span>3 destinations</span><i></i><span>Family itinerary</span></div>
+      </div>
+      <div class="hero-stamp"><span>日本</span><b>韓国</b><small>LET'S GO</small></div>
+    </section>
+    <section class="city-strip" id="cityStrip"></section>
+    <section class="overview">
+      <div><span class="overline">TRIP AT A GLANCE</span><h2>Your trip, organized.</h2></div>
+      <div class="stats">
+        <div class="stat"><b id="totalCount">0</b><span>ITINERARY ITEMS</span></div>
+        <div class="stat"><b id="confirmedCount">0</b><span>CONFIRMED</span></div>
+        <div class="stat"><b id="todoCount">0</b><span>STILL TO DO</span></div>
+      </div>
+    </section>
+    <section class="toolbar">
+      <div class="filters" id="cityFilters">
+        <button class="filter active" data-city="All">All days</button>
+        <button class="filter" data-city="Tokyo">Tokyo</button>
+        <button class="filter" data-city="Kyoto">Kyoto</button>
+        <button class="filter" data-city="Seoul">Seoul</button>
+      </div>
+      <div class="toolbar-right">
+        <input id="searchInput" class="search" type="search" placeholder="Search itinerary…">
+        <button class="primary-btn" id="addBtn">＋ Add item</button>
+      </div>
+    </section>
+    <div class="content-grid">
+      <section class="days" id="days"></section>
+      <aside class="side">
+        <div class="side-card">
+          <span class="overline">HOTELS</span>
+          <div class="hotel"><span class="hotel-city">TOKYO</span><b>1 Hotel Tokyo</b><small>Dec 21–25</small></div>
+          <div class="hotel"><span class="hotel-city">KYOTO</span><b>The Celestine Kyoto Gion</b><small>Dec 26–29</small></div>
+          <div class="hotel"><span class="hotel-city">SEOUL</span><b>Grande Lotte Hotel Seoul</b><small>Myeongdong · Dec 30–Jan 3</small></div>
+        </div>
+        <div class="side-card checklist-card">
+          <span class="overline">TRIP TO-DO LIST</span>
+          <div id="tripTodos"></div>
+        </div>
+        <div class="side-note"><span>旅</span><p>Good trips are made of little moments. Leave room for a few surprises.</p></div>
+      </aside>
+    </div>
+    <footer>Made for the journey · Your changes are saved in this browser.</footer>
+  </main>
+  <dialog id="itemDialog">
+    <form method="dialog" id="itemForm">
+      <div class="dialog-head"><div><span class="overline">ITINERARY EDITOR</span><h2 id="dialogTitle">Add an item</h2></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div>
+      <input type="hidden" id="itemId">
+      <label>Day<select id="itemDay" required></select></label>
+      <label>Title<input id="itemTitle" required maxlength="120" placeholder="e.g. Dinner at…"></label>
+      <div class="form-row">
+        <label>Category<select id="itemCategory"><option>Activity</option><option>Restaurant</option><option>Nightlife</option><option>Travel</option><option>Hotel</option><option>Shopping</option><option>Tour</option><option>Food stop</option></select></label>
+        <label>Status<select id="itemStatus"><option>Confirmed</option><option>Planned</option><option>To Do</option></select></label>
+      </div>
+      <label>Time / details<input id="itemDetails" maxlength="180" placeholder="e.g. 7:30 PM · reservation confirmed"></label>
+      <label>Notes or link<textarea id="itemNotes" rows="3" placeholder="Address, booking link, reminder…"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="delete-btn" id="deleteBtn">Delete</button><span></span><button value="cancel" class="ghost-btn">Cancel</button><button type="submit" id="saveBtn" class="primary-btn">Save item</button></div>
+    </form>
+  </dialog>
+  <script src="js/itinerary.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
